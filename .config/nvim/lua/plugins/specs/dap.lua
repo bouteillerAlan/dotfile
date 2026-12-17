@@ -60,8 +60,6 @@ return {
             webRoot = "${workspaceFolder}/src",
             sourceMaps = true,
           })
-          -- Needs devtools.debugger.remote-enabled and devtools.chrome.enabled set to true in about:config
-          -- Update profileDir to your own LibreWolf profile path
           table.insert(dap.configurations[ft], {
             type = "firefox",
             request = "launch",
@@ -70,7 +68,7 @@ return {
             webRoot = "${workspaceFolder}",
             firefoxExecutable = "/usr/bin/librewolf",
             reAttach = true,
-            profileDir = "/home/a2n/.config/librewolf/librewolf/y03xvn0g.default-release",
+            profileDir = "/home/a2n/.config/librewolf/librewolf/g8cycim4.default-release",
             keepProfileChanges = true,
           })
           table.insert(dap.configurations[ft], {

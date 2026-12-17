@@ -162,9 +162,16 @@ end
 -- Keep useful parameter/return hints, but hide inferred local/property types. SDK
 -- calls (for example `const response = await client...`) otherwise produce huge
 -- inline type labels; use K on the name when the complete inferred type is needed.
+-- Keep these from the same default config: root_dir finds the project-local TS 7 binary,
+-- and cmd uses that binary. Overriding root_dir alone makes cmd fall back to PATH.
+local tsc_config = vim.lsp.config.tsc
+local tsc_root_dir = tsc_config.root_dir
 vim.lsp.config("tsc", {
   capabilities = capabilities,
-  root_dir = ts_root_for("tsc"),
+  cmd = tsc_config.cmd,
+  root_dir = function(bufnr, on_dir)
+    if ts_lsp_kind(bufnr) == "tsc" then tsc_root_dir(bufnr, on_dir) end
+  end,
   settings = {
     ["js/ts"] = {
       inlayHints = {

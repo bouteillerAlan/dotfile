@@ -21,7 +21,7 @@ return {
   { import = "plugins.specs.telescope-fzf-native" }, -- nvim-telescope/telescope-fzf-native.nvim
   { import = "plugins.specs.telescope" }, -- nvim-telescope/telescope.nvim
   { import = "plugins.specs.mini-animate" }, -- nvim-mini/mini.animate
-  { import = "plugins.specs.mini-hipatterns" }, -- nvim-mini/mini.hipatterns
+  { import = "plugins.specs.diff-outline" },
   { import = "plugins.specs.mini-icons" }, -- nvim-mini/mini.icons
   { import = "plugins.specs.mini-pairs" }, -- nvim-mini/mini.pairs
   { import = "plugins.specs.mini-diff" }, -- nvim-mini/mini.diff

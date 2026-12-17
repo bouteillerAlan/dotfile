@@ -88,6 +88,38 @@ vim.keymap.set({"t"}, "<leader><esc>", "<c-\\><c-n>")
 local overseer = require("overseer")
 
 overseer.register_template({
+  name = "watch command",
+  params = {
+    command = { type = "string" },
+  },
+  builder = function(params)
+    return {
+      name = "watch: " .. params.command,
+      cmd = "watchexec",
+      args = { "-c", "-r", "-w", vim.fn.getcwd(), "--", vim.o.shell, vim.o.shellcmdflag, params.command },
+      cwd = vim.fn.getcwd(),
+      components = { "default" },
+    }
+  end,
+})
+
+overseer.register_template({
+  name = "run command",
+  params = {
+    command = { type = "string" },
+  },
+  builder = function(params)
+    return {
+      name = "run: " .. params.command,
+      cmd = vim.o.shell,
+      args = { vim.o.shellcmdflag, params.command },
+      cwd = vim.fn.getcwd(),
+      components = { "default" },
+    }
+  end,
+})
+
+overseer.register_template({
   name = "watch script",
   params = {
     script = { type = "string" },
