@@ -11,7 +11,7 @@ return {
   { import = "plugins.specs.undotree" }, -- mbbill/undotree
   { import = "plugins.specs.matchup" }, -- andymass/vim-matchup
   { import = "plugins.specs.treesitter" }, -- nvim-treesitter/nvim-treesitter
-  { import = "plugins.specs.java" }, -- nvim-java/nvim-java
+  -- { import = "plugins.specs.java" }, -- nvim-java/nvim-java
   { import = "plugins.specs.lspconfig" }, -- neovim/nvim-lspconfig
   { import = "plugins.specs.dap-react-native" }, -- AkisArou/nvim-dap-react-native
   { import = "plugins.specs.dap" }, -- mfussenegger/nvim-dap
@@ -21,7 +21,7 @@ return {
   { import = "plugins.specs.telescope-fzf-native" }, -- nvim-telescope/telescope-fzf-native.nvim
   { import = "plugins.specs.telescope" }, -- nvim-telescope/telescope.nvim
   { import = "plugins.specs.mini-animate" }, -- nvim-mini/mini.animate
-  { import = "plugins.specs.diff-outline" },
+  -- { import = "plugins.specs.diff-outline" },
   { import = "plugins.specs.mini-icons" }, -- nvim-mini/mini.icons
   { import = "plugins.specs.mini-pairs" }, -- nvim-mini/mini.pairs
   { import = "plugins.specs.mini-diff" }, -- nvim-mini/mini.diff
@@ -31,5 +31,5 @@ return {
   { import = "plugins.specs.haunt" }, -- TheNoeTrevino/haunt.nvim
   { import = "plugins.specs.tiny-inline-diagnostic" }, -- rachartier/tiny-inline-diagnostic.nvim
   { import = "plugins.specs.miel" },
-  { import = "plugins.418.418" },
+  -- { import = "plugins.418.418" },
 }

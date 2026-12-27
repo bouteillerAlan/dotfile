@@ -7,4 +7,3 @@ font-feature = -liga
 font-feature = -dlig
 
 background-opacity = 0.88
-# background-blur = true -> handled by mango

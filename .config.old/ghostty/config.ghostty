@@ -1,0 +1,10 @@
+theme = "oasis_moonlight_dark"
+confirm-close-surface = false
+
+# ligature
+font-feature = -calt
+font-feature = -liga
+font-feature = -dlig
+
+background-opacity = 0.88
+# background-blur = true -> handled by mango
