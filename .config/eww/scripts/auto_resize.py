@@ -58,7 +58,8 @@ def save_cache(value):
 
 def _sync_bars(monitors):
     desired = {}
-    for index, monitor in enumerate(monitors):
+    # Eww screen indices follow the left-to-right output order on Mango.
+    for index, monitor in enumerate(sorted(monitors, key=lambda item: (item["x"], item["y"]))):
         name = monitor["name"]
         width = int(monitor["width"])
         desired[bar_id(name)] = {

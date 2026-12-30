@@ -56,8 +56,11 @@ def watch(command):
 def publish_and_reconcile():
     global LAST_PUBLISHED
     state = snapshot()
-    active = [{"name": name, **monitor} for name, monitor in state["monitors"].items() if monitor["active"]]
-    sync_bars(active)
+    enabled = [
+        {"name": name, **monitor} for name, monitor in state["monitors"].items()
+        if monitor["width"] > 0 and monitor["height"] > 0
+    ]
+    sync_bars(enabled)
     payload = json.dumps(state, ensure_ascii=False, separators=(",", ":"))
     if payload != LAST_PUBLISHED:
         # Eww parses the JSON line into a Yuck object for per-monitor field access.
@@ -68,8 +71,11 @@ def publish_and_reconcile():
 def main():
     if "--once" in sys.argv:
         state = snapshot()
-        active = [{"name": name, **monitor} for name, monitor in state["monitors"].items() if monitor["active"]]
-        sync_bars(active)
+        enabled = [
+            {"name": name, **monitor} for name, monitor in state["monitors"].items()
+            if monitor["width"] > 0 and monitor["height"] > 0
+        ]
+        sync_bars(enabled)
         return
 
     publish_and_reconcile()
