@@ -2,13 +2,13 @@
 (defvar calendar_year 2000)
 (defvar calendar_title "")
 (defpoll clock :interval "30s" `date '+%H:%M'`)
-(defpoll clock_date :interval "60s" `date '+%A, %d %B %Y'`)
+(defpoll clock_date :interval "60s" `date '+%d/%m/%y'`)
 (defpoll calendar_today_day :interval "60s" `date '+%-d'`)
 
 (defwidget clock-widget [screen screen_index]
   (button :class "item clock" :tooltip "${clock_date} — open calendar"
     :onclick "python3 -B ~/.config/eww/scripts/calendar-toggle.py \"${screen}\" ${screen_index}"
-    (label :text clock)))
+    (label :text "${clock} - ${clock_date}")))
 
 (defwindow calendar [screen screen_index]
   :monitor screen
