@@ -1,0 +1,6 @@
+(defpoll bluetooth :interval "15s" `bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' && printf '󰂯 %s' "$(bluetoothctl devices Connected 2>/dev/null | wc -l)" || printf '󰂲 off'`)
+
+(defwidget bluetooth-widget [mode]
+  (button :class "item bluetooth" :tooltip "Bluetooth adapter and connected device count: ${bluetooth}"
+    :onclick "setsid -f ghostty -e bluetuith"
+    (label :text {mode == "full" ? bluetooth : "󰂯"})))

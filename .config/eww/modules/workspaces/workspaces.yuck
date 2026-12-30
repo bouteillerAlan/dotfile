@@ -1,0 +1,12 @@
+(defwidget workspace [number active_tag]
+  (button :class {active_tag == number ? "workspace active" : "workspace"}
+    :tooltip {active_tag == number ? "Workspace ${number} — active" : "Workspace ${number}"}
+    :onclick "mmsg dispatch toggletag,${number}"
+    (label :text number)))
+
+(defwidget workspaces-widget [screen active_tag]
+  (box :class "workspaces" :space-evenly false
+    (workspace :number 1 :active_tag active_tag)
+    (workspace :number 2 :active_tag active_tag)
+    (workspace :number 3 :active_tag active_tag)
+    (workspace :number 4 :active_tag active_tag)))

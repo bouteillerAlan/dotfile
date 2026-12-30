@@ -1,0 +1,24 @@
+[global]
+font = "JetBrainsMono Nerd Font 10"
+format = "<b>%s</b> (%a)\n%b"
+follow = mouse
+progress_bar = true
+gap_size = 2
+frame_color = "#89b4fa"
+separator_color= frame
+highlight = "#89b4fa"
+
+[urgency_low]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+
+[urgency_normal]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+format = " <b>%s</b> (%a)\n%b"
+
+[urgency_critical]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+frame_color = "#fab387"
+format = "󰈸 <b>%s</b> (%a)\n%b"

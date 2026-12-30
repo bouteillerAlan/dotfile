@@ -1,0 +1,5 @@
+(defwidget volume-widget [mode]
+  (button :class "item volume" :tooltip {audio_state.volume_tooltip}
+    :onclick "setsid -f pavucontrol"
+    :onrightclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    (label :text {mode == "full" ? audio_state.volume : audio_state.volume_short})))

@@ -1,0 +1,6 @@
+(deflisten network_speed :initial "↑    0B ↓    0B" `bash ~/.config/eww/modules/network-speed/network-speed.sh`)
+
+(defwidget network-speed-widget [mode]
+  (label :class "network-speed" :tooltip "Network speed: ${network_speed}"
+    :visible {mode != "minimal"}
+    :text network_speed))

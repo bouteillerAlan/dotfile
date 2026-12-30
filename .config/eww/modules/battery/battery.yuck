@@ -1,0 +1,6 @@
+(defwidget battery-widget [mode]
+  (button :class "item battery"
+    :visible {objectlength(EWW_BATTERY) > 1 && mode != "minimal"}
+    :tooltip "Battery: ${EWW_BATTERY.BAT0?.capacity ?: 0}% · ${EWW_BATTERY.BAT0?.status ?: 'not present'}"
+    :onclick "notify-send Battery \"$(upower -i $(upower -e | grep BAT | head -1) | grep -E 'state|percentage|time to')\""
+    (label :text "󰁹 ${EWW_BATTERY.BAT0?.capacity ?: 0}%")))

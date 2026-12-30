@@ -9,21 +9,23 @@
   background: #0C0E13;
   border-bottom: 1px solid #1E2A38;
   color: #DED3BC;
-  min-height: 27px;
-  padding: 0 4px;
+  min-height: 28px;
+  padding: 0 5px;
 }
 
-.left,
-.center,
-.right {
-  min-height: 27px;
+.bar-left,
+.bar-center,
+.bar-right,
+.secondary-left,
+.secondary-stats {
+  min-height: 28px;
 }
 
 .item,
 .workspace,
 .tray {
   color: #DED3BC;
-  margin: 1px 3px;
+  margin: 1px 2px;
   padding: 0 4px;
 }
 
@@ -33,8 +35,10 @@
   color: #FFF1CC;
 }
 
-.workspaces {
-  margin: 0 2px;
+.item:active,
+.workspace:active {
+  background: #E6A817;
+  color: #0C0E13;
 }
 
 .workspace {
@@ -44,21 +48,114 @@
   padding: 0 3px;
 }
 
-.workspace:hover {
-  background: #E6A817;
-  color: #0C0E13;
-}
-
 .workspace.active {
   color: #E6A817;
 }
 
-.tray {
-  margin-right: 0;
+.workspaces {
+  margin: 0 2px;
 }
 
 .separator {
   color: #E6A817;
   font-weight: bold;
   margin: 0 2px;
+}
+
+.audio-meter {
+  margin-left: 5px;
+  margin-right: 5px;
+  padding: 0 2px;
+}
+
+.metric-tooltip {
+  background: #0C0E13;
+  color: #DED3BC;
+  border: 1px solid #1E2A38;
+  padding: 8px;
+  min-width: 220px;
+}
+
+.metric-tooltip-title {
+  color: #E6A817;
+  padding-bottom: 5px;
+}
+
+.metric-tooltip-graph {
+  min-width: 220px;
+  min-height: 60px;
+  color: #E6A817;
+}
+
+.tray {
+  margin-right: 0;
+  padding-right: 1px;
+}
+
+/* Explicit tooltip theme: GTK's default tooltip can otherwise be transparent
+   after the global style reset above. */
+tooltip,
+tooltip.background {
+  background-color: #0C0E13;
+  color: #DED3BC;
+  border: 1px solid #1E2A38;
+}
+
+tooltip label {
+  color: #DED3BC;
+  padding: 5px 7px;
+}
+
+.calendar-popup {
+  background: #0C0E13;
+  color: #DED3BC;
+  border: 1px solid #1E2A38;
+  padding: 4px;
+}
+
+.calendar-popup-header {
+  border-bottom: 1px solid #1E2A38;
+  margin-bottom: 2px;
+  padding: 1px 3px 3px;
+}
+
+.calendar-popup-title {
+  color: #DED3BC;
+  font-size: 13px;
+}
+
+.calendar-nav {
+  color: #E6A817;
+  font-size: 18px;
+  padding: 0 5px;
+}
+
+.calendar-nav:hover {
+  background: #24364D;
+}
+
+.calendar-today {
+  background: #24364D;
+  color: #E6A817;
+  margin-left: 8px;
+  padding: 3px 7px;
+}
+
+.calendar-today:hover {
+  background: #E6A817;
+  color: #0C0E13;
+}
+
+.calendar-popup calendar {
+  background-color: #0C0E13;
+  color: #DED3BC;
+}
+
+.calendar-popup calendar.header,
+.calendar-popup calendar.button {
+  color: #E6A817;
+}
+
+.calendar-popup calendar:indeterminate {
+  color: #8A795D;
 }

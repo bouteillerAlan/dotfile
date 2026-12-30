@@ -1,6 +1,12 @@
+#!/usr/bin/env bash
+
+# Authors: Copyright (C) 2026 Bouteiller [a2n] Alan <a2n.dev@pm.me>
+# Created: 2026-12-30
+# Licensed MIT
+
 # notification
 dunst &
-notify-send "Mango" "Starting"
+notify-send "A2N" "Arch is warming-up"
 
 # wallpaper daemon
 awww-daemon --no-cache &
@@ -16,18 +22,24 @@ else
   printf '%s\n' 'Mango startup: polkit-kde-agent is not installed; no graphical polkit authentication agent was started.' >&2
 fi
 
-# lock after 60s of inactivity
+# lock after 120s of inactivity
 # and before system sleeps or hibernates
-swayidle -w timeout 60 'gtklock -d' before-sleep 'gtklock -d' &
+swayidle -w timeout 120 '/home/a2n/.config/miel/gtklock/lock.sh -d' before-sleep '/home/a2n/.config/miel/gtklock/lock.sh -d' &
 
-# bar
-eww open bar-edp1 --screen 0
+# responsive Eww bar on every active monitor
+eww daemon || true
+eww reload
+python3 -B /home/a2n/.config/eww/scripts/auto_update.py --once
 
 # wallpaper
-sleep 1 # just in case
-awww img --transition-type wipe --transition-step 90 --transition-fps 60 --transition-angle 30 /home/a2n/Nextcloud/photos/wallpaper/best/tyler-lastovich-ddLiNMqWAOM-unsplash.jpg
+awww img --transition-type wipe \
+  --transition-step 90 \
+  --transition-fps 60 \
+  --transition-angle 30 \
+  /home/a2n/Nextcloud/photos/wallpaper/best/tyler-lastovich-ddLiNMqWAOM-unsplash.jpg
 
 # soft
 easyeffects -w &
 keepassxc &
 nextcloud &
+notify-send "A2N" "Ready to roll"

@@ -1,0 +1,4 @@
+(defwidget layout-widget [screen layout]
+  (button :class "item layout" :tooltip "Layout: ${layout}"
+    :onclick "mmsg dispatch switch_layout"
+    (label :text layout)))

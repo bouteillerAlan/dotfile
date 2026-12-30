@@ -1,0 +1,8 @@
+(defwidget cpu-widget [mode]
+  (tooltip
+    (box :class "metric-tooltip" :orientation "v" :space-evenly false
+      (label :class "metric-tooltip-title" :text "CPU usage · ${round(EWW_CPU.avg, 0)}%")
+      (graph :class "metric-tooltip-graph" :value {EWW_CPU.avg} :min 0 :max 100 :time-range "2m" :thickness 2))
+    (button :class "item cpu"
+      :onclick "setsid -f ghostty -e btop"
+      (label :text {mode == "full" ? " ${round(EWW_CPU.avg, 0)}%" : ""}))))

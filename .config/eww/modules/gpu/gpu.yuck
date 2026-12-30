@@ -1,0 +1,8 @@
+(defpoll gpu_state :interval "5s"
+  `nvidia-smi --query-gpu=pstate,utilization.gpu,power.draw,temperature.gpu --format=csv,noheader,nounits 2>/dev/null | awk -F, '{for (i = 1; i <= 4; i++) gsub(/^[ \t]+|[ \t]+$/, "", $i); printf "󰢮 %s %s%% %.0fW %s°C", $1, $2, $3, $4}'`)
+
+(defwidget gpu-widget [mode]
+  (button :class "item gpu" :visible {gpu_state != "" && mode != "minimal"}
+    :tooltip "GPU status: ${gpu_state}"
+    :onclick "setsid -f ghostty -e nvidia-smi"
+    (label :text {mode == "full" ? gpu_state : "󰢮"})))

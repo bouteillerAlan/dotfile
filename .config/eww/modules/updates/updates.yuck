@@ -1,0 +1,6 @@
+(defpoll updates :interval "30m" `printf '%s/%s' "$(checkupdates 2>/dev/null | grep -c .)" "$(yay -Qua 2>/dev/null | grep -c .)"`)
+
+(defwidget updates-widget [mode]
+  (button :class "item updates" :tooltip "Updates available (official/AUR): ${updates}"
+    :onclick "setsid -f ghostty -e yay"
+    (label :text "󰏖 ${updates}")))

@@ -1,0 +1,7 @@
+(defpoll services :interval "60s" `printf '%s' "$(systemctl --user list-units --type=service --state=running --no-legend | grep -c .)"`)
+
+(defwidget services-widget [mode]
+  (button :class "item services" :visible {mode == "full"}
+    :tooltip "Running user services: ${services}"
+    :onclick "setsid -f ghostty -e systemctl --user"
+    (label :text " ${services}")))

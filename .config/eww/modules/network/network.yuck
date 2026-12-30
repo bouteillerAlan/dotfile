@@ -1,0 +1,7 @@
+(deflisten network_state :initial "{}" `python3 -B ~/.config/eww/modules/network/listen.py`)
+
+(defwidget network-widget [mode]
+  (button :class "item network" :tooltip {network_state.tooltip}
+    :onclick "setsid -f ghostty -e nmtui"
+    (label :text {mode == "full" ? network_state.full : network_state.compact}
+      :limit-width {mode == "full" ? 20 : mode == "compact" ? 10 : 3})))

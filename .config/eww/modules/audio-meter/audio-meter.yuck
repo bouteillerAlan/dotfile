@@ -1,0 +1,6 @@
+(deflisten audio_meter :initial "          │          " `python3 -B ~/.config/eww/modules/audio-meter/audio-meter.py`)
+
+(defwidget audio-meter-widget []
+  (button :class "item audio-meter" :tooltip "Live stereo audio output meter"
+    :onclick "setsid -f pavucontrol"
+    (label :markup audio_meter)))

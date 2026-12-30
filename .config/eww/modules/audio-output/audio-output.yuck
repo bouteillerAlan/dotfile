@@ -1,0 +1,7 @@
+(deflisten audio_state :initial "{}" `python3 -B ~/.config/eww/modules/audio-output/listen.py`)
+
+(defwidget audio-output-widget [mode]
+  (button :class "item audio-output" :tooltip {audio_state.tooltip}
+    :onclick "setsid -f pavucontrol"
+    (label :text {mode == "full" ? audio_state.full : audio_state.compact}
+      :limit-width {mode == "full" ? 28 : mode == "compact" ? 12 : 4})))

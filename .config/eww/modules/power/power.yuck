@@ -1,0 +1,4 @@
+(defwidget power-widget [mode]
+  (button :class "item power" :tooltip "Power menu"
+    :onclick "setsid -f wleave --buttons-per-row 1/1 -x --button-aspect-ratio 1"
+    (label :text "⏻")))

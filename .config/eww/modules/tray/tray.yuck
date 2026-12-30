@@ -1,0 +1,3 @@
+(defwidget tray-widget []
+  (box :class "tray-container"
+    (systray :class "tray" :spacing 4 :icon-size 18)))

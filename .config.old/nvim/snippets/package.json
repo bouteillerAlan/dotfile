@@ -1,8 +1,0 @@
-{
-  "name": "a2n-snippets",
-  "contributes": {
-    "snippets": [
-      { "language": "all", "path": "./snippets.json" }
-    ]
-  }
-}

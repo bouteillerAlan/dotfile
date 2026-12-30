@@ -1,0 +1,7 @@
+(deflisten media_state :initial "{}" `python3 -B ~/.config/eww/modules/media-player/listen.py`)
+
+(defwidget media-player-widget [mode]
+  (button :class "item media-player" :visible {media_state.display != "" && mode != "minimal"}
+    :tooltip {media_state.tooltip}
+    :onclick "playerctl play-pause"
+    (label :text {media_state.display} :limit-width {mode == "full" ? 32 : 12})))

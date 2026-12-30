@@ -1,0 +1,6 @@
+(defpoll power_profile :interval "15s" `powerprofilesctl get 2>/dev/null | sed 's/performance/perf/; s/balanced/bal/; s/power-saver/eco/'`)
+
+(defwidget power-profile-widget [mode]
+  (button :class "item power-profile" :tooltip "Power profile: ${power_profile} · click to set performance"
+    :onclick "powerprofilesctl set performance"
+    (label :text {mode == "full" ? power_profile : "󰓅"})))

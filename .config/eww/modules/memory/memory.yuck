@@ -1,0 +1,8 @@
+(defwidget memory-widget [mode]
+  (tooltip
+    (box :class "metric-tooltip" :orientation "v" :space-evenly false
+      (label :class "metric-tooltip-title" :text "Memory usage · ${round(EWW_RAM.used_mem_perc, 0)}%")
+      (graph :class "metric-tooltip-graph" :value {EWW_RAM.used_mem_perc} :min 0 :max 100 :time-range "2m" :thickness 2))
+    (button :class "item memory"
+      :onclick "setsid -f ghostty -e btop"
+      (label :text {mode == "full" ? " ${round(EWW_RAM.used_mem_perc, 0)}%" : ""}))))

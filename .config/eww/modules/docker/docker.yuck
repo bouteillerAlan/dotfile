@@ -1,0 +1,6 @@
+(defpoll docker :interval "30s" `systemctl is-active --quiet docker && printf '%s/%s' "$(docker ps -q | wc -l)" "$(docker ps -aq | wc -l)" || printf 'off'`)
+
+(defwidget docker-widget [mode]
+  (button :class "item docker" :tooltip "Docker containers running/total: ${docker}"
+    :onclick "setsid -f ghostty -e docker ps -a"
+    (label :text "󰡨 ${docker}")))

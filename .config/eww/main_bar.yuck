@@ -1,0 +1,39 @@
+(defwidget main-bar [mode screen screen_index]
+  (centerbox :class "bar"
+    (box :class "bar-left" :halign "start" :hexpand false :space-evenly false
+      (power-widget :mode mode)
+      (separator)
+      (workspaces-widget :screen screen :active_tag {mango_state.tags?.[screen] ?: 1})
+      (separator)
+      (layout-widget :screen screen :layout {mango_state.monitors?.[screen]?.layout_symbol ?: "?"})
+      (box :visible {mode == "full"} :class "secondary-left" :space-evenly false
+        (separator)
+        (updates-widget :mode mode)
+        (separator)
+        (docker-widget :mode mode))
+      (separator)
+      (audio-meter-widget)
+      (media-player-widget :mode mode))
+    (box :class "bar-center" :halign "center"
+      (clock-widget :screen screen :screen_index screen_index))
+    (box :class "bar-right" :halign "end" :space-evenly false
+      (bluetooth-widget :mode mode)
+      (separator)
+      (audio-output-widget :mode mode)
+      (battery-widget :mode mode)
+      (power-profile-widget :mode mode)
+      (separator)
+      (network-widget :mode mode)
+      (network-speed-widget :mode mode)
+      (separator)
+      (volume-widget :mode mode)
+      (box :visible {mode != "minimal"} :class "secondary-stats" :space-evenly false
+        (separator)
+        (memory-widget :mode mode)
+        (separator)
+        (cpu-widget :mode mode)
+        (gpu-widget :mode mode)
+        (separator)
+        (services-widget :mode mode))
+      (separator)
+      (tray-widget))))
