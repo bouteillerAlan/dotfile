@@ -5,7 +5,7 @@ if ! command -v pacman >/dev/null 2>&1; then
   exit 1
 fi
 
-read -rp "Do you want to install pacman package [yes/No]:" pacyn
+read -rp "Do you want to install pacman package [Yn]:" pacyn
 pacyn=${pacyn:-Y}
 if [ "$pacyn" = Y ] || [ "$pacyn" = y ]; then
   sudo pacman -S --needed \
@@ -28,7 +28,7 @@ if ! command -v yay >/dev/null 2>&1; then
   exit 1
 fi
 
-read -rp "Do you want to install aur (yay) package [yes/No]:" auryn
+read -rp "Do you want to install aur (yay) package [Yn]:" auryn
 auryn=${auryn:-Y}
 if [ "$auryn" = Y ] || [ "$auryn" = y ]; then
   yay -S --needed \
@@ -37,7 +37,7 @@ if [ "$auryn" = Y ] || [ "$auryn" = y ]; then
 fi
 
 
-read -rp "Do you want to install go [yes/No]:" goyn
+read -rp "Do you want to install go [Yn]:" goyn
 goyn=${goyn:-Y}
 if [ "$goyn" = Y ] || [ "$goyn" = y ]; then
   read -rp "Enter the go version you want ot install [1.27.5]:" gov
@@ -47,18 +47,17 @@ if [ "$goyn" = Y ] || [ "$goyn" = y ]; then
   read -rp "Do you want to clean the older go version if any exist (this is strongly recommanded) [Yn]:" yn
   yn=${yn:-y}
   case "$yn" in
-    [yY]) rm -rf /usr/local/go ;;
+    [yY]) sudo rm -rf /usr/local/go ;;
     *) echo "possible go directory not removed" ;;
   esac
   sudo tar -C /usr/local -xzf "${HOME}/Downloads/go${gov}.linux-amd64.tar.gz"
   # since its my script i know for a fact that my .zshrc has already exported all that
   echo "You should add: export PATH=\$PATH:/usr/local/go/bin to you *rc file."
   echo "You can also add this one for using tool installed with go install: export PATH=\"\$PATH:\$\(go env GOPATH\)/bin\""
-  source "$HOME/.zshrc"
   source "$HOME/.bashrc"
 fi
 
-read -rp "Do you want to install go packages [yes/No]:" gopackyn
+read -rp "Do you want to install go packages [Yn]:" gopackyn
 gopackyn=${gopackyn:-Y}
 if [ "$gopackyn" = Y ] || [ "$gopackyn" = y ]; then
   if command -v go >/dev/null 2>&1; then
@@ -72,7 +71,7 @@ if [ "$gopackyn" = Y ] || [ "$gopackyn" = y ]; then
   fi
 fi
 
-read -rp "Do you want to install pi [yes/No]:" piyn
+read -rp "Do you want to install pi [Yn]:" piyn
 piyn=${piyn:-Y}
 if [ "$piyn" = Y ] || [ "$piyn" = y ]; then
   if command -v curl >/dev/null 2>&1; then
@@ -82,7 +81,7 @@ if [ "$piyn" = Y ] || [ "$piyn" = y ]; then
   fi
 fi
 
-read -rp "Do you want to run post-install docker steps [yes/No]:" dockyn
+read -rp "Do you want to run post-install docker steps [Yn]:" dockyn
 dockyn=${dockyn:-Y}
 if [ "$dockyn" = Y ] || [ "$dockyn" = y ]; then
   sudo groupadd docker
@@ -91,48 +90,49 @@ if [ "$dockyn" = Y ] || [ "$dockyn" = y ]; then
   docker run hello-world
 fi
 
-read -rp "Do you want to clone miel [Ssh/Https/No]:" miel
+read -rp "Do you want to clone miel [Ssh/https/no]:" miel
 miel=${miel:-S}
 case "$miel" in
-  [sS]) gcl git@github.com:bouteillerAlan/miel.git "$HOME/.config" ;;
-  [hH]) gcl https://github.com/bouteillerAlan/miel.git "$HOME/.config" ;;
+  [sS]) git clone git@github.com:bouteillerAlan/miel.git "$HOME/.config" ;;
+  [hH]) git clone https://github.com/bouteillerAlan/miel.git "$HOME/.config" ;;
   *) echo "skipping miel installation" ;;
 esac
 
-read -rp "Do you want to clone dotfile and move them to the right place [Ssh/Https/No]:" dot
+read -rp "Do you want to clone dotfile [Ssh/https/no]:" dot
 dot=${dot:-S}
 dotfiles_dir="$HOME/Documents/projects/dotfile"
 mkdir -p "$(dirname "$dotfiles_dir")"
 case "$dot" in
-  [sS]) gcl git@github.com:bouteillerAlan/dotfile.git "$dotfiles_dir" ;;
-  [hH]) gcl https://github.com/bouteillerAlan/dotfile.git "$dotfiles_dir" ;;
+  [sS]) git clone git@github.com:bouteillerAlan/dotfile.git "$dotfiles_dir" ;;
+  [hH]) git clone https://github.com/bouteillerAlan/dotfile.git "$dotfiles_dir" ;;
   *) echo "skipping dot file" ;;
 esac
 
-if [[ "$dot" == [sS] || "$dot" == [hH] ]]; then
+read -rp "Do you want to copy dotfile [Yes/no]:" dotcopy
+dotcopy=${dotcopy:-Y}
+if [ "$dotcopy" = Y ] || [ "$dotcopy" = y ]; then
   if [ ! -d "$dotfiles_dir" ]; then
     echo "Dotfiles directory not found: $dotfiles_dir" >&2
   else
     mkdir -p "$HOME/.config"
-    cp "$dotfiles_dir/.config/." "$HOME/.config/"
+    cp -r "$dotfiles_dir/.config/." "$HOME/.config/"
 
     if [[ -f "$dotfiles_dir/.zshrc" ]]; then
-      cp "$dotfiles_dir/.zshrc" "$HOME/.zshrc"
+      cp -r "$dotfiles_dir/.zshrc" "$HOME/.zshrc"
     fi
 
     if [[ -f "$dotfiles_dir/.gitconfig" ]]; then
-      cp "$dotfiles_dir/.gitconfig" "$HOME/.gitconfig"
+      cp -r "$dotfiles_dir/.gitconfig" "$HOME/.gitconfig"
     fi
 
     if [ -d "$dotfiles_dir/greetd" ]; then
       sudo mkdir -p /etc/greetd
-      sudo cp "$dotfiles_dir/greetd/." /etc/greetd/
+      sudo cp -r "$dotfiles_dir/greetd/." /etc/greetd/
     fi
 
     if { command -v pi >/dev/null 2>&1 || [ -x "$HOME/.local/bin/pi" ]; } && [ -d "$dotfiles_dir/.pi" ]; then
       mkdir -p "$HOME/.pi"
-      cp "$dotfiles_dir/.pi/." "$HOME/.pi/"
+      cp -r "$dotfiles_dir/.pi/." "$HOME/.pi/"
     fi
   fi
 fi
-
