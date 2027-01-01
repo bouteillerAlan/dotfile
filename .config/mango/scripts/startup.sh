@@ -8,6 +8,10 @@
 dunst &
 notify-send "A2N" "Arch is warming-up"
 
+# clipboard history
+wl-paste --type text --watch cliphist store &
+wl-paste --type image --watch cliphist store &
+
 # wallpaper daemon
 awww-daemon --no-cache &
 
@@ -26,10 +30,9 @@ fi
 # and before system sleeps or hibernates
 swayidle -w timeout 120 '/home/a2n/.config/miel/gtklock/lock.sh -d' before-sleep '/home/a2n/.config/miel/gtklock/lock.sh -d' &
 
-# responsive Eww bar on every active monitor
-eww daemon || true
-eww reload
-python3 -B /home/a2n/.config/eww/scripts/auto_update.py --once
+# menu bar
+eww daemon
+/home/a2n/.config/eww/scripts/start_bars.sh
 
 # wallpaper
 awww img --transition-type wipe \

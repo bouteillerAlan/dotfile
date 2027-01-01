@@ -21,7 +21,13 @@
 (include "modules/tray/tray.yuck")
 (include "main_bar.yuck")
 
-(deflisten mango_state :initial "{}" `python3 -B ~/.config/eww/scripts/auto_update.py`)
+(deflisten mango_state :initial "{}"
+  `mmsg watch all-monitors | jq -c --unbuffered '
+    select(.monitors | type == "array") | {
+      tags: (reduce .monitors[] as $m ({}; .[$m.name] = $m.active_tags[0])),
+      monitors: (reduce .monitors[] as $m ({}; .[$m.name] = {layout_symbol: $m.layout_symbol}))
+    }
+  '`)
 
 (defwindow bar [mode screen screen_index]
   :monitor screen
