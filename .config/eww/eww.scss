@@ -68,6 +68,78 @@
   padding: 0 2px;
 }
 
+$audio-meter-width: 80px;
+
+@mixin audio-meter-colors($direction) {
+  background-image: linear-gradient(to $direction,
+    #75C88A 0%, #75C88A 10%,
+    #85CB7C 10%, #85CB7C 20%,
+    #A0CE6B 20%, #A0CE6B 30%,
+    #BECD60 30%, #BECD60 40%,
+    #DBC75A 40%, #DBC75A 50%,
+    #E8B652 50%, #E8B652 60%,
+    #EFA04F 60%, #EFA04F 70%,
+    #F18754 70%, #F18754 80%,
+    #EE6D5B 80%, #EE6D5B 90%,
+    #EB5757 90%, #EB5757 100%);
+}
+
+.audio-meter-channel trough {
+  min-width: $audio-meter-width;
+  min-height: 6px;
+  background-color: #1E2A38;
+}
+
+.audio-meter-channel progress {
+  @include audio-meter-colors(right);
+  min-height: 6px;
+  background-size: $audio-meter-width 100%;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
+
+.audio-meter-left .audio-meter-channel progress {
+  @include audio-meter-colors(left);
+  background-position: right center;
+}
+
+.audio-meter-cursors {
+  min-width: $audio-meter-width;
+  min-height: 6px;
+}
+
+.audio-meter-cursor trough {
+  min-width: $audio-meter-width;
+}
+
+.audio-meter-cursor progress {
+  min-height: 6px;
+  background-size: 2px 3px;
+  background-repeat: no-repeat;
+}
+
+.audio-meter-rms progress {
+  background-image: linear-gradient(to right, #62C4FF, #62C4FF);
+  background-position: right bottom;
+}
+
+.audio-meter-hold progress {
+  background-image: linear-gradient(to right, #E6A817, #E6A817);
+  background-position: right top;
+}
+
+.audio-meter-left .audio-meter-rms progress {
+  background-position: left bottom;
+}
+
+.audio-meter-left .audio-meter-hold progress {
+  background-position: left top;
+}
+
+.audio-meter-divider {
+  color: #8A795D;
+}
+
 .metric-tooltip {
   background: #0C0E13;
   color: #DED3BC;

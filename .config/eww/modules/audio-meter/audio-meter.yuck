@@ -1,6 +1,21 @@
-(deflisten audio_meter :initial "          │          " `python3 -B ~/.config/eww/modules/audio-meter/audio-meter.py`)
+(deflisten audio_meter
+  :initial "{\"left\":{\"peak\":0,\"rms\":0,\"hold\":0},\"right\":{\"peak\":0,\"rms\":0,\"hold\":0}}"
+  `python3 -B ~/.config/eww/modules/audio-meter/audio-meter.py`)
+
+(defwidget audio-meter-channel [levels flipped]
+  (box :class {flipped ? "audio-meter-left" : ""} :orientation "v" :space-evenly false :spacing 2
+    (overlay
+      (box :class "audio-meter-cursors")
+      (progress :class "audio-meter-cursor audio-meter-rms"
+        :value {levels.rms} :flipped flipped :visible {levels.rms > 0})
+      (progress :class "audio-meter-cursor audio-meter-hold"
+        :value {levels.hold} :flipped flipped :visible {levels.hold > 0}))
+    (progress :class "audio-meter-channel" :value {levels.peak} :flipped flipped)))
 
 (defwidget audio-meter-widget []
-  (button :class "item audio-meter" :tooltip "Live stereo audio output meter"
+  (button :class "item audio-meter" :tooltip "Bar: peak • Blue cursor: RMS • Gold cursor: peak hold"
     :onclick "setsid -f pavucontrol"
-    (label :markup audio_meter)))
+    (box :space-evenly false :spacing 3 :valign "center"
+      (audio-meter-channel :levels {audio_meter.left} :flipped true)
+      (label :class "audio-meter-divider" :text "│")
+      (audio-meter-channel :levels {audio_meter.right} :flipped false))))

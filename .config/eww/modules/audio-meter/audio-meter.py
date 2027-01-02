@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Stream a fixed-width stereo audio meter as Pango markup for Eww."""
+"""Stream stereo peak, RMS, and held peak levels as JSON for Eww."""
 
 import array
+import json
 import math
 import os
 import select
@@ -10,25 +11,58 @@ import subprocess
 import sys
 import time
 
-COLORS = (
-    "#75c88a", "#85cb7c", "#a0ce6b", "#becd60", "#dbc75a",
-    "#e8b652", "#efa04f", "#f18754", "#ee6d5b", "#eb5757",
-)
+FRAME_INTERVAL = 0.025
+RMS_TIME_CONSTANT = 0.3
+PEAK_HOLD_SECONDS = 2.0
+PEAK_FALL_PERCENT_PER_SECOND = 40.0  # 24 dB/s on the 60 dB scale.
+SILENCE = dict(peak=0, rms=0, hold=0)
 
 
-def render_channel(level, reverse=False):
-    """Render ten colored cells, optionally ordered from outside to center."""
-    cells = []
-    active_cells = max(0, min(len(COLORS), math.ceil(level)))
-    for index, color in enumerate(COLORS):
-        glyph = "█" if index < active_cells else " "
-        cells.append(f'<span foreground="{color}">{glyph}</span>')
-    return "".join(reversed(cells) if reverse else cells)
+def level_percent(amplitude):
+    """Map a linear amplitude to 0–100% over the -60 to 0 dBFS range."""
+    dbfs = 20 * math.log10(max(amplitude, 1e-9))
+    return 100 * max(0, min(1, (dbfs + 60) / 60))
+
+
+class ChannelMeter:
+    """Track instantaneous peak, smoothed RMS, and a falling peak marker."""
+
+    def __init__(self, now):
+        self.last_update = now
+        self.hold_until = now
+        self.held_peak = 0.0
+        self.mean_square = 0.0
+        self.peak_sample = 0
+        self.square_sum = 0
+        self.sample_count = 0
+
+    def add(self, samples):
+        """Accumulate signed 16-bit samples for the next update."""
+        self.peak_sample = max(self.peak_sample, max(map(abs, samples)))
+        self.square_sum += sum(sample * sample for sample in samples)
+        self.sample_count += len(samples)
+
+    def read(self, now):
+        """Return the latest levels and reset the frame's sample totals."""
+        peak = level_percent(self.peak_sample / 32768)
+        frame_mean_square = self.square_sum / (self.sample_count * 32768**2) if self.sample_count else 0
+        weight = 1 - math.exp(-(now - self.last_update) / RMS_TIME_CONSTANT)
+        self.mean_square += weight * (frame_mean_square - self.mean_square)
+
+        fall_time = max(0, now - max(self.hold_until, self.last_update))
+        self.held_peak = max(0, self.held_peak - fall_time * PEAK_FALL_PERCENT_PER_SECOND)
+        if peak >= self.held_peak:
+            self.held_peak = peak
+            self.hold_until = now + PEAK_HOLD_SECONDS
+
+        self.last_update = now
+        self.peak_sample = self.square_sum = self.sample_count = 0
+        return dict(peak=peak, rms=level_percent(math.sqrt(self.mean_square)), hold=self.held_peak)
 
 
 def emit(left, right):
-    """Print one markup update with a stationary central separator."""
-    print(f'{render_channel(left, True)}<span foreground="#8A795D">│</span>{render_channel(right)}', flush=True)
+    """Print one JSON update with the left and right meter readings."""
+    print(json.dumps(dict(left=left, right=right), separators=(",", ":")), flush=True)
 
 
 def stop(signum, frame):
@@ -37,9 +71,9 @@ def stop(signum, frame):
 
 
 def main():
-    """Display stereo peaks at 40 Hz over a -60 to 0 dBFS range."""
+    """Display stereo levels at 40 Hz over a -60 to 0 dBFS range."""
     signal.signal(signal.SIGTERM, stop)
-    emit(0, 0)
+    emit(SILENCE, SILENCE)
     while True:
         capture = subprocess.Popen(
             ["parec", "--device=@DEFAULT_MONITOR@", "--format=s16le", "--rate=24000",
@@ -47,11 +81,10 @@ def main():
              "--latency-msec=10", "--process-time-msec=10"],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         )
-        levels = [0.0, 0.0]
-        peaks = [0.0, 0.0]
+        now = time.monotonic()
+        left, right = ChannelMeter(now), ChannelMeter(now)
         pending = b""
-        received = False
-        deadline = time.monotonic() + .025
+        deadline = now + FRAME_INTERVAL
         try:
             while True:
                 readable, _, _ = select.select(
@@ -68,27 +101,19 @@ def main():
                         pending = pending[size:]
                         if sys.byteorder != "little":
                             samples.byteswap()
-                        for channel in range(2):
-                            peak = max(abs(sample) for sample in samples[channel::2]) / 32768
-                            peaks[channel] = max(peaks[channel], peak)
-                        received = True
+                        left.add(samples[::2])
+                        right.add(samples[1::2])
                 now = time.monotonic()
                 if now >= deadline:
-                    if received:
-                        levels = [max(0, min(10, (20 * math.log10(max(p, 1e-9)) + 60) / 6)) for p in peaks]
-                    else:
-                        levels = [0.0, 0.0]
-                    emit(*levels)
-                    peaks = [0.0, 0.0]
-                    received = False
-                    deadline += .025
+                    emit(left.read(now), right.read(now))
+                    deadline += FRAME_INTERVAL
                     if deadline <= now:
-                        deadline = now + .025
+                        deadline = now + FRAME_INTERVAL
         finally:
             capture.terminate()
             capture.wait()
             capture.stdout.close()
-        emit(0, 0)
+        emit(SILENCE, SILENCE)
         time.sleep(2)
 
 
